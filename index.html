@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Memory Allocation Visualizer — First/Best/Worst Fit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- LEFT PANEL: Interactive Controls -->
+    <aside class="panel">
+      <h1>Memory Allocation Visualizer</h1>
+      <div class="muted">First Fit, Best Fit, Worst Fit — step-by-step with animations</div>
+      <hr style="border:none;height:8px">
+
+      <!-- Algorithm selector -->
+      <div class="controls-group">
+        <label>Algorithm</label>
+        <select id="algoSelect">
+          <option value="first">First Fit</option>
+          <option value="best">Best Fit</option>
+          <option value="worst">Worst Fit</option>
+        </select>
+      </div>
+
+      <!-- Memory blocks input -->
+      <div class="controls-group">
+        <label>Memory Blocks (enter sizes separated by commas)</label>
+        <input id="blocksInput" type="text" value="100, 500, 200, 300, 600" />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="loadBlocks" class="small">Load Blocks</button>
+          <button id="randomBlocks" class="small ghost">Randomize</button>
+        </div>
+        <div class="muted" style="margin-top:6px">Examples: 100,500,200 or 50 150 300</div>
+      </div>
+
+      <!-- Process queue input -->
+      <div class="controls-group">
+        <label>Processes (enter sizes separated by commas)</label>
+        <input id="procsInput" type="text" value="212, 417, 112, 426" />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="loadProcs" class="small">Load Processes</button>
+          <button id="randomProcs" class="small ghost">Randomize</button>
+        </div>
+      </div>
+
+      <!-- Animation / playback controls -->
+      <div class="controls-group">
+        <label>Playback</label>
+        <div style="display:flex;gap:8px">
+          <button id="btnStart" class="small">▶ Play</button>
+          <button id="btnPause" class="small ghost">⏸ Pause</button>
+          <button id="btnStepBack" class="small ghost">◀</button>
+          <button id="btnStep" class="small">▶│ Step</button>
+          <button id="btnStepFwd" class="small ghost">▶</button>
+        </div>
+        <label style="margin-top:8px">Speed (ms per step)</label>
+        <input id="speed" type="range" min="150" max="1800" value="700" />
+      </div>
+
+      <!-- Trace control buttons and export options -->
+      <div class="controls-group">
+        <label>Trace Controls</label>
+        <div style="display:flex;gap:8px">
+          <button id="btnCompute" class="small">Compute Trace</button>
+          <button id="btnReset" class="small ghost">Reset</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="exportPNG" class="small">Export PNG</button>
+          <button id="exportJSON" class="small ghost">Export Trace</button>
+        </div>
+      </div>
+
+      <!-- Timeline/slider for steps -->
+      <div class="controls-group">
+        <label>Trace / Timeline</label>
+        <input id="timeline" type="range" min="0" max="0" value="0" />
+        <div style="display:flex;justify-content:space-between;margin-top:6px">
+          <div class="muted">Step: <span id="currentStep">0</span></div>
+          <div class="muted">Total: <span id="totalSteps">0</span></div>
+        </div>
+      </div>
+
+      <!-- Real-time allocation/fragmentation statistics -->
+      <div class="controls-group">
+        <div class="muted">Real-time stats</div>
+        <div style="margin-top:6px">
+          <div>Allocated: <span id="statAllocated">-</span></div>
+          <div>External Fragmentation (sum free): <span id="statFrag">-</span></div>
+        </div>
+      </div>
+
+      <!-- Color-code legend -->
+      <div class="controls-group">
+        <div class="legend">
+          <div class="chip"><div style="background:var(--good)"></div>Allocated</div>
+          <div class="chip"><div style="background:#2563eb"></div>Checking</div>
+          <div class="chip"><div style="background:var(--warn)"></div>Candidate</div>
+          <div class="chip"><div style="background:#94a3b8"></div>Free</div>
+        </div>
+      </div>
+      <div class="footer">Save this file and open locally. No backend required.</div>
+    </aside>
+
+    <!-- RIGHT PANEL: Visualization Canvas -->
+    <main class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Visualization</strong>
+          <div class="muted" style="margin-top:4px">Boxes show memory blocks. Colored bars show allocations and checks.</div>
+        </div>
+        <div class="muted">@CHINMOY DEB</div>
+      </div>
+      <canvas id="vizCanvas" width="1100" height="560"></canvas>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+        <div class="muted">Processes queue: <span id="procQueue">-</span></div>
+        <div class="muted">Blocks: <span id="blockList">-</span></div>
+      </div>
+    </main>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
