@@ -323,9 +323,14 @@ function drawSnapshot(snap, pulseT = 0){
 
   // --- Footer text: Show process queue representation and simple stats ---
   ctx.font='13px monospace'; ctx.fillStyle='#dff8ff';
-  // Processes labeled as "P0(A)" if allocated or "P0(size)" if pending/unallocated
-  const q = snap.procs.map(p=>p.allocatedBlockId ? `${p.id}(A)` : `${p.id}(${p.size})`).join('  |  ');
-  ctx.fillText('Processes: ' + q, 20, top + height + 52);
+  // Processes labeled as "P0(Bx)" showing which block it's allocated in, or size if not yet allocated
+   const q = snap.procs.map(p => 
+     p.allocatedBlockId 
+       ? `${p.id}(${p.allocatedBlockId})`   // show block ID (e.g., B0, B1)
+       : `${p.id}(${p.size})`               // still pending -> show size
+   ).join('  |  ');
+   ctx.fillText('Processes: ' + q, 20, top + height + 52);
+
 
 
   // Aggregate stats useful for evaluation (how many allocated, sum of free space)
@@ -535,3 +540,4 @@ exportJSON.addEventListener('click', ()=>{
 */
 ctx.clearRect(0,0,canvas.width,canvas.height);
 ctx.fillStyle='#dff3ff'; ctx.font='16px Inter, Arial'; ctx.fillText('Load blocks & processes and click Compute Trace', 20, 36);
+
